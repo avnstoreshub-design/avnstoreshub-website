@@ -12,5 +12,11 @@ jobs:
         run: |
           test -s index.html
           grep -qi '<!doctype html>' index.html
-          grep -q 'Blossom, play, read' index.html
-          grep -q 'Checkout is not active' index.html
+          grep -qi 'Blossom, play, read' index.html
+          grep -Fq 'Accounts and online payments are not enabled' index.html
+          for page in index.html plants.html toys.html books.html product.html; do
+            grep -Fq 'tel:+919052723967' "$page"
+            grep -Fq 'tel:+918500807071' "$page"
+          done
+          grep -Fq 'https://wa.me/919052723967' index.html
+          grep -Fq 'https://wa.me/919052723967' product.html
